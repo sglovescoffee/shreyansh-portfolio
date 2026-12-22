@@ -964,3 +964,148 @@ body::after { background: radial-gradient(ellipse at 52% -15%, rgba(243,207,63,.
   .project-reel-track { animation: none !important; }
   .constellation-readout .readout-feature { animation: none !important; }
 }
+
+/* --- Readability pass: richer ink, stronger body weight, clearer supporting copy. --- */
+:root {
+  --muted: #4f493d;
+  --dim: #6a604d;
+  --yellow-2: #95670f;
+}
+
+body {
+  color: #28271f;
+  font-weight: 500;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paragraphs should read immediately, not require squinting at the paper. */
+.hero-description {
+  color: #454136;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.85;
+}
+.hero-description strong { color: #24231d; font-weight: 800; }
+.about-copy p,
+.work-heading > p,
+.leadership-heading > p,
+.skills-band-head p,
+.experience-intro p,
+.timeline-content p,
+.leadership-card p,
+.leadership-note,
+.modal-details,
+.modal-note p,
+.modal-aside p {
+  color: #4f493e;
+  font-weight: 500;
+}
+.about-copy p { font-size: 14px; line-height: 1.9; }
+.about-copy .about-lede { color: #29271f; font-weight: 600; }
+.about-lede span { color: #8c5f0a; }
+.work-heading > p,
+.leadership-heading > p,
+.experience-intro p,
+.skills-band-head p { font-size: 13px; line-height: 1.85; }
+.timeline-content p,
+.leadership-card p { font-size: 12px; line-height: 1.8; }
+.book-caption p { color: #514a3e; font-size: 10px; font-weight: 500; line-height: 1.7; }
+.readout-summary { color: #514a3e; font-size: 9px; font-weight: 600; }
+.modal-lede { color: #302d24; font-weight: 600; }
+.modal-details,
+.modal-note p,
+.modal-aside p { color: #504a3e; font-size: 12px; line-height: 1.85; }
+
+/* Small labels stay restrained, but gain enough contrast and weight to scan. */
+.brand-sub,
+.main-nav a,
+.command-trigger,
+.hero-overline,
+.hero-footnote,
+.hero-side-note,
+.hero-index,
+.scroll-cue,
+.eyebrow,
+.about-side-note p,
+.about-facts small,
+.about-facts span,
+.work-footnote,
+.bookshelf-topline,
+.bookshelf-foot,
+.book-caption-meta,
+.timeline-date,
+.leadership-index,
+.leadership-card small,
+.credential-list small,
+.palette-label,
+.palette-foot,
+.modal-kicker,
+.gallery-caption,
+.contact-status,
+.contact-section-label {
+  color: #625943;
+  font-weight: 500;
+}
+.eyebrow { color: #65552f; }
+.eyebrow > span,
+.strip-number,
+.about-facts b,
+.credential-list > div > span { color: #875b0b; }
+.hero-overline { color: #5d574a; }
+.hero-footnote, .hero-side-note, .hero-index, .scroll-cue { color: #625a49; }
+.about-side-note p,
+.about-facts small,
+.about-facts span,
+.work-footnote,
+.timeline-date,
+.leadership-index,
+.leadership-card small,
+.credential-list small { color: #655d4d; }
+.text-link,
+.book-open-link,
+.timeline-place { color: #80570c; font-weight: 600; }
+
+/* The bookshelf remains tactile, but the project descriptions and tags are legible. */
+.book-caption-meta { color: #5e543f; font-size: 7px; }
+.book-caption h3 { color: #25231d; font-weight: 700; }
+.book-tags span { color: #4d4535; font-size: 7px; font-weight: 500; }
+.book-open-link { font-size: 8px; }
+.bookshelf-topline, .bookshelf-foot { color: #65583e; }
+.shelf-ledge { color: rgba(35,27,14,.82); }
+
+/* Readout, credentials and controls: stronger contrast without changing the palette. */
+.readout-top,
+.readout-feature-copy small,
+.readout-bottom > span,
+.constellation-readout button,
+.project-reel-label,
+.project-reel-index,
+.project-reel-item b,
+.avatar-coordinate,
+.avatar-tag,
+.contact-section-label {
+  color: #5d4d2c;
+  font-weight: 500;
+}
+.readout-feature-copy small { font-size: 7px; }
+.readout-summary { color: #4c4639; }
+.project-reel-label, .project-reel-index { color: #69562e; }
+.project-reel-item b { color: #80570c; }
+.palette-label, .palette-foot, .palette-empty { color: #5c5342; }
+.palette-item small { color: #5d523e; }
+.gallery-caption { color: #504938; }
+.gallery-thumbs button span { color: #59420f; }
+
+@media (max-width: 760px) {
+  .hero-description { font-size: 14px; }
+  .about-copy p { font-size: 13px; }
+  .work-heading > p,
+  .leadership-heading > p,
+  .experience-intro p,
+  .skills-band-head p { font-size: 12px; }
+  .timeline-content p,
+  .leadership-card p { font-size: 11.5px; }
+  .book-caption p { font-size: 10px; }
+  .readout-summary { font-size: 8px; }
+}

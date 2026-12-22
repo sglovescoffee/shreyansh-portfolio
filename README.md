@@ -1,56 +1,55 @@
-# Shreyansh Gupta — SG-01 / Personal Systems Interface
+# Shreyansh Gupta — Portfolio
 
-A responsive React + TypeScript portfolio with an original powered-armour / cinematic HUD direction. The site uses the supplied transparent portrait cut-out, project captures, certificates and resume. It does not use official Marvel, Iron Man, JARVIS, FRIDAY, Doctor Doom or Stark Industries artwork or logos.
-
-## Included
-
-- Full-screen JARVIS-inspired boot sequence with arc-reactor animation, staged terminal lines, a progress counter and skip control.
-- Central holographic portrait, animated targeting rings, telemetry and responsive HUD navigation.
-- Arc Reactor identity scan, Armory module inventory, Workshop project missions, unified professional experience, leadership ledger, reverse-chronological Mission Log, credentials, education and contact protocol.
-- Mission briefing modal for each of the five selected projects: objective, stack, challenge, result and lesson.
-- Project screenshots use `object-fit: contain`; the original aspect ratio is preserved rather than cropped.
-- Local FRIDAY profile assistant with curated answers from the published portfolio. It is not connected to an external AI service.
-- Keyboard shortcuts and easter eggs: `Ctrl+K` or type `jarvis` to open FRIDAY; Konami code for Mark 85; type `snap` for a temporary visual dust effect; type `doom` for the Latverian signal easter egg.
-- Three quick clicks on an arc reactor switch the visual theme to the Latverian palette and back.
-- Browser title changes when the tab is hidden; local-time coffee message after midnight; low-battery warning where the browser Battery API is supported; small-window resize notice.
-- Contact form prepares a `mailto:` message. It does not send or store contact data on a server.
-- GitHub Pages workflow and CNAME file are included.
+React + Vite portfolio with an editorial mustard / warm off-white visual system and a five-volume interactive project bookshelf.
 
 ## Run locally
-
-Requirements: Node.js 20+ and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the URL printed by Vite, usually `http://localhost:5173`.
-
-## Production verification
+## Build for production
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The production output is written to `dist/`. The preview command serves the compiled files locally. A successful development server is not the same as a successful production build.
+## Featured work
 
-## Easter eggs
+1. ProcureShield AI — AI-assisted procurement exception-resolution prototype.
+2. Malware Analysis Framework — defensive static malware analysis.
+3. OceanEmbed-NIO — synthetic-data-based ocean temperature reconstruction prototype.
+4. Gleeful Creations — full-stack public website and admin portal.
+5. Digital Election System — academic Flask prototype using AES-256-GCM, RSA-3072/OAEP and SHA-256 hash-chained audit events.
 
-- `Ctrl+K` or typing `jarvis`: open FRIDAY.
-- Konami sequence: activate the Mark 85 toast.
-- Typing `snap`: temporary dust / reassembly transition.
-- Typing `doom`: open the custom Latverian signal overlay.
-- Click an arc reactor three times quickly: switch between the standard and Latverian interface palettes.
+Each project opens a case-study reader with its supplied screenshots, technology stack and limitations. The election project links to its public GitHub repository.
 
-## Contact and public profiles
+## Interaction and motion
 
-- Email: shreyanshgupta.main@gmail.com
-- GitHub: https://github.com/sglovescoffee
-- LinkedIn: https://www.linkedin.com/in/shreyanshguptaa/
-- Instagram: https://www.instagram.com/shreyanshguptaaa/
+- Illustrated avatar only; no personal photo gallery.
+- Five project nodes orbit the avatar. The featured project rotates automatically every 4.6 seconds, with its screenshot, description, status and project number updating in the readout.
+- A continuous archive ticker displays all five project names below the hero and pauses on hover.
+- Five-volume bookshelf with 3D book lift, cover sheen, and project case-study reader.
+- Single-origin cinematic loader and radial page reveal.
+- Asymmetric scroll choreography: masked horizontal wipes, perspective folds, diagonal reveals, alternating timeline/card movement, book-like perspective entry and staggered credentials.
+- Experience and Contact sections are explicit and always recover from observer/layout timing issues. Reveal observers use an expanded viewport margin, scroll/resize fallback and a timed safety reveal.
+- Reduced-motion preferences disable the choreography while keeping content visible.
 
-## Accuracy and brand note
+## Sections
 
-Gleeful Creations appears as Mark IV in the Workshop and as the second entry in the unified Experience sequence, after the IBM internship. It is not displayed in a separate company-profile column. Current involvement is project-based; day-to-day CEO responsibilities ended in April 2026. The FRIDAY panel is a local portfolio FAQ, not a live AI assistant. Demo or prototype limitations are shown in each mission briefing. The footer states that the visual concept is fan-inspired and independent, not affiliated with Marvel or Stark Industries.
+About, Selected Work, Toolkit, Experience & Work, Leadership, Credentials & Continued Learning, and Contact.
+
+The Experience timeline focuses on education, project-based technical contributions, venture experience, internship and team leadership. School roles such as Head Boy remain in the separate Leadership section, not under Experience.
+
+## Visual system
+
+- Warm off-white paper background.
+- Mustard and bright-yellow accents.
+- Ink and olive typography.
+- Responsive, keyboard-accessible project bookshelf.
+
+## Project imagery
+
+The project imagery is drawn from supplied screenshots stored under `public/assets/projects/`. Before publishing, review screenshots for private data, real credentials, email addresses, tokens or personal records. The election screens are labelled as an academic/demo prototype and must not be presented as an approved election platform.

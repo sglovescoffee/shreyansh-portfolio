@@ -35,6 +35,7 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [openCap, setOpenCap] = useState('01');
   const [expFilter, setExpFilter] = useState('ALL');
+  const [showAllSkills, setShowAllSkills] = useState(false);
   const [copied, setCopied] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -61,10 +62,10 @@ export default function App() {
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll('[data-reveal]'));
     if (reduced || !('IntersectionObserver' in window)) {
-      elements.forEach((el) => el.classList.add('is-visible'));
+      elements.forEach((el) => el.setAttribute('data-revealed', 'true'));
       return undefined;
     }
-    const markVisible = (el) => el.classList.add('is-visible');
+    const markVisible = (el) => el.setAttribute('data-revealed', 'true');
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -74,10 +75,10 @@ export default function App() {
           }
         });
       },
-      { threshold: 0, rootMargin: '120px 0px 120px 0px' }
+      { threshold: 0, rootMargin: '180px 0px 180px 0px' }
     );
     elements.forEach((el) => io.observe(el));
-    const safety = window.setTimeout(() => elements.forEach(markVisible), 3500);
+    const safety = window.setTimeout(() => elements.forEach(markVisible), 2200);
     return () => {
       io.disconnect();
       window.clearTimeout(safety);
@@ -263,13 +264,23 @@ export default function App() {
                     </div>
                   </div>
                   <div className="matrix-stack-list">
-                    {skillGroups.map((group) => (
+                    {(showAllSkills ? skillGroups : skillGroups.slice(0, 4)).map((group) => (
                       <div key={group.title} className="matrix-stack-row">
                         <span className="matrix-stack-key">{group.title}</span>
                         <span className="matrix-stack-val">{group.items.join(' · ')}</span>
                       </div>
                     ))}
                   </div>
+                  <button
+                    type="button"
+                    className="matrix-expand-btn"
+                    onClick={() => setShowAllSkills((v) => !v)}
+                    aria-expanded={showAllSkills}
+                  >
+                    {showAllSkills
+                      ? 'SHOW LESS ↑'
+                      : `EXPLORE MORE (+${skillGroups.length - 4} CATEGORIES) ↓`}
+                  </button>
                 </div>
 
                 <aside className="matrix-quote-card">
@@ -313,7 +324,6 @@ export default function App() {
                   <div
                     key={cap.id}
                     className={`cap-item${isOpen ? ' is-open' : ''}`}
-                    data-reveal="up"
                   >
                     <button
                       type="button"
@@ -377,9 +387,9 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="exp-cards">
+              <div className="exp-cards" key={expFilter}>
                 {filteredTimeline.map((item, idx) => (
-                  <article key={`${item.role}-${idx}`} className="exp-card" data-reveal="up">
+                  <article key={`${item.role}-${idx}`} className="exp-card">
                     <div className="exp-card-top">
                       <span className="exp-date">{item.date}</span>
                       <span className="exp-cat">{item.category}</span>
@@ -410,18 +420,71 @@ export default function App() {
               </p>
             </div>
 
-            <div className="leadership-grid">
-              {leadership.map(([role, place, date], idx) => (
-                <div key={role + place} className="lead-card" data-reveal="up">
-                  <span className="lead-num">{String(idx + 1).padStart(2, '0')}</span>
-                  <div>
-                    <h3>{role}</h3>
-                    <p>{place}</p>
-                    <small>{date}</small>
-                  </div>
-                  <span className="lead-mark">✳</span>
-                </div>
-              ))}
+            <div className="orbital-stage" aria-label="Spatial orbital leadership timeline (latest first)">
+              <div className="orbital-ambient orb-a" aria-hidden="true" />
+              <div className="orbital-ambient orb-b" aria-hidden="true" />
+              <div className="orbital-ambient orb-c" aria-hidden="true" />
+
+              {/* Sweeping SVG orbital path behind nodes */}
+              <svg
+                className="orbital-spine-svg"
+                viewBox="0 0 100 1000"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="orbitalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#E4A825" />
+                    <stop offset="50%" stopColor="#171510" stopOpacity="0.55" />
+                    <stop offset="100%" stopColor="#B87D10" stopOpacity="0.25" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M 50 0 C 66 115, 34 225, 50 340 C 66 455, 34 565, 50 680 C 64 790, 38 900, 50 1000"
+                  fill="none"
+                  stroke="rgba(23, 21, 16, 0.14)"
+                  strokeWidth="1.2"
+                  strokeDasharray="6 8"
+                />
+                <path
+                  d="M 50 0 C 66 115, 34 225, 50 340 C 66 455, 34 565, 50 680 C 64 790, 38 900, 50 1000"
+                  fill="none"
+                  stroke="url(#orbitalGrad)"
+                  strokeWidth="2.2"
+                />
+              </svg>
+
+              <div className="orbital-list">
+                {leadership.map((item, idx) => {
+                  const side = idx % 2 === 0 ? 'left' : 'right';
+                  return (
+                    <article
+                      key={`${item.id}-${item.role}`}
+                      className={`orbital-row orbital-${side}${item.active ? ' is-current' : ''}`}
+                    >
+                      <div className="orbital-card">
+                        <div className="orbital-card-top">
+                          <span className="orbital-num">{item.id}</span>
+                          <span className={`orbital-era${item.active ? ' is-live' : ''}`}>
+                            {item.active && <i />}
+                            {item.era}
+                          </span>
+                        </div>
+                        <h3>{item.role}</h3>
+                        <p>{item.place}</p>
+                        <div className="orbital-date">{item.date}</div>
+                      </div>
+
+                      <div className="orbital-connector" aria-hidden="true">
+                        <span className="orbital-arm" />
+                        <span className={`orbital-node${item.active ? ' is-live' : ''}`}>
+                          <i />
+                        </span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="credentials-block" data-reveal="up">

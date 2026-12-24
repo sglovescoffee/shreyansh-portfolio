@@ -164,13 +164,17 @@ img { max-width: 100%; }
   border: 1px solid var(--line);
 }
 
-/* Scroll Reveal */
+/* Scroll Reveal — keyed via data-revealed attribute so React className updates can NEVER wipe visibility */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.2, 0.75, 0.2, 1);
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.2, 0.75, 0.2, 1);
 }
-[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+[data-reveal][data-revealed='true'],
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 /* ==========================================================================
    Preloader — Spotlight Dot -> Tumble Letter Assembly -> Morph to PORTFOLIO
@@ -1090,19 +1094,37 @@ img { max-width: 100%; }
 .matrix-stack-list { margin-top: 18px; display: flex; flex-direction: column; gap: 11px; }
 .matrix-stack-row {
   display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 14px;
+  grid-template-columns: 205px 1fr;
+  gap: 16px;
   font-size: 12px;
   padding-bottom: 10px;
   border-bottom: 1px dashed rgba(246, 240, 227, 0.12);
 }
 .matrix-stack-row:last-child { border-bottom: 0; padding-bottom: 0; }
 .matrix-stack-key {
-  font: 500 9px/1.6 var(--mono);
-  letter-spacing: 0.1em;
+  font: 500 9px/1.55 var(--mono);
+  letter-spacing: 0.09em;
   color: var(--mustard-bright);
 }
-.matrix-stack-val { color: rgba(246, 240, 227, 0.85); line-height: 1.5; }
+.matrix-stack-val { color: rgba(246, 240, 227, 0.86); line-height: 1.6; }
+
+.matrix-expand-btn {
+  margin-top: 18px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--mustard);
+  background: rgba(228, 168, 37, 0.12);
+  color: var(--mustard-bright);
+  font: 500 9px var(--mono);
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.matrix-expand-btn:hover {
+  background: var(--mustard);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
 
 .matrix-quote-card {
   padding: 32px;
@@ -1755,6 +1777,11 @@ img { max-width: 100%; }
   backdrop-filter: blur(8px);
   border: 1.5px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
+  animation: cardEnter 0.42s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .exp-card-top {
   display: flex;
@@ -1777,35 +1804,225 @@ img { max-width: 100%; }
 .exp-card p { font-size: 13px; line-height: 1.7; color: var(--body); margin: 0; }
 
 /* ==========================================================================
-   Leadership & Credentials
+   Leadership — Spatial UI Orbital Timeline (Latest First)
    ========================================================================== */
-.leadership-section { padding: 108px 0 112px; }
-.leadership-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+.leadership-section { padding: 108px 0 112px; position: relative; overflow: hidden; }
+
+.orbital-stage {
+  position: relative;
+  max-width: 1080px;
+  margin: 24px auto 0;
+  padding: 28px 0 42px;
+  perspective: 1400px;
 }
-.lead-card {
-  padding: 20px;
-  border-radius: 14px;
-  background: var(--surface);
-  border: 1.5px solid var(--line-strong);
+
+.orbital-ambient {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(56px);
+  z-index: 0;
+}
+.orb-a {
+  width: 320px;
+  height: 320px;
+  top: 2%;
+  left: 14%;
+  background: rgba(228, 168, 37, 0.24);
+}
+.orb-b {
+  width: 280px;
+  height: 280px;
+  top: 42%;
+  right: 10%;
+  background: rgba(245, 206, 90, 0.22);
+}
+.orb-c {
+  width: 260px;
+  height: 260px;
+  bottom: 4%;
+  left: 24%;
+  background: rgba(184, 125, 16, 0.16);
+}
+
+.orbital-spine-svg {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 220px;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orbital-list {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
+  gap: 22px;
+}
+
+.orbital-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 120px 1fr;
+  align-items: center;
+}
+
+.orbital-left .orbital-card { grid-column: 1; justify-self: end; }
+.orbital-left .orbital-connector { grid-column: 2; justify-content: flex-start; }
+
+.orbital-right .orbital-card { grid-column: 3; justify-self: start; }
+.orbital-right .orbital-connector { grid-column: 2; justify-content: flex-end; flex-direction: row-reverse; }
+
+.orbital-card {
+  width: min(440px, 100%);
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: rgba(251, 248, 241, 0.72);
+  backdrop-filter: blur(20px) saturate(1.18);
+  -webkit-backdrop-filter: blur(20px) saturate(1.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  outline: 1px solid rgba(23, 21, 16, 0.12);
+  box-shadow:
+    0 18px 42px rgba(23, 21, 16, 0.08),
+    0 2px 0 rgba(255, 255, 255, 0.78) inset;
+  transform: translateZ(0) rotateY(0deg);
+  transition: transform 0.32s cubic-bezier(0.2, 0.85, 0.25, 1),
+    box-shadow 0.32s ease,
+    background 0.28s ease,
+    outline-color 0.28s ease;
+}
+.orbital-left .orbital-card:hover {
+  transform: translate3d(-6px, -4px, 28px) rotateY(3deg);
+  background: rgba(255, 252, 245, 0.92);
+  outline-color: rgba(184, 125, 16, 0.55);
+  box-shadow: 0 26px 54px rgba(184, 125, 16, 0.18), 0 0 0 1px rgba(228, 168, 37, 0.38);
+}
+.orbital-right .orbital-card:hover {
+  transform: translate3d(6px, -4px, 28px) rotateY(-3deg);
+  background: rgba(255, 252, 245, 0.92);
+  outline-color: rgba(184, 125, 16, 0.55);
+  box-shadow: 0 26px 54px rgba(184, 125, 16, 0.18), 0 0 0 1px rgba(228, 168, 37, 0.38);
+}
+.orbital-row.is-current .orbital-card {
+  background: linear-gradient(135deg, rgba(245, 206, 90, 0.38), rgba(251, 248, 241, 0.84));
+  outline-color: rgba(184, 125, 16, 0.45);
+  box-shadow: 0 22px 48px rgba(228, 168, 37, 0.18), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.orbital-card-top {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  min-height: 158px;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  gap: 10px;
+  margin-bottom: 12px;
 }
-.lead-card:hover {
-  transform: translateY(-3px);
+.orbital-num {
+  font: 500 10px var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--mustard-deep);
+}
+.orbital-era {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 500 8px var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  background: rgba(23, 21, 16, 0.06);
+  border: 1px solid rgba(23, 21, 16, 0.12);
+}
+.orbital-era.is-live {
+  background: var(--ink);
+  color: var(--mustard-bright);
   border-color: var(--ink);
-  background: var(--mustard-bright);
 }
-.lead-num { font: 500 9px var(--mono); color: var(--mustard-deep); letter-spacing: 0.1em; }
-.lead-card h3 { font: 700 14px/1.25 var(--display); margin: 12px 0 5px; }
-.lead-card p { font-size: 11.5px; color: var(--body); margin: 0 0 4px; }
-.lead-card small { font: 500 8.5px var(--mono); color: var(--muted); }
-.lead-mark { align-self: flex-end; color: var(--mustard-deep); font-size: 16px; }
+.orbital-era.is-live i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mustard-bright);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.orbital-card h3 {
+  font: 700 16px/1.22 var(--display);
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.orbital-card p {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--body);
+  margin: 0 0 12px;
+}
+.orbital-date {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 500 8.5px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--mustard-deep);
+  background: rgba(228, 168, 37, 0.14);
+}
+
+.orbital-connector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 24px;
+}
+.orbital-arm {
+  position: absolute;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+  width: 50%;
+  background: linear-gradient(90deg, rgba(23, 21, 16, 0.14), rgba(228, 168, 37, 0.78));
+}
+.orbital-left .orbital-arm { left: 0; }
+.orbital-right .orbital-arm {
+  right: 0;
+  background: linear-gradient(90deg, rgba(228, 168, 37, 0.78), rgba(23, 21, 16, 0.14));
+}
+.orbital-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 0 5px rgba(246, 240, 227, 0.9), 0 6px 16px rgba(23, 21, 16, 0.14);
+  z-index: 3;
+}
+.orbital-node i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mustard);
+}
+.orbital-node.is-live {
+  border-color: var(--mustard-deep);
+  box-shadow: 0 0 0 6px rgba(228, 168, 37, 0.25), 0 0 24px rgba(228, 168, 37, 0.55);
+  animation: orbitNodePulse 2.4s ease-in-out infinite;
+}
+@keyframes orbitNodePulse {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(228, 168, 37, 0.25), 0 0 20px rgba(228, 168, 37, 0.45); }
+  50% { box-shadow: 0 0 0 11px rgba(228, 168, 37, 0.08), 0 0 28px rgba(228, 168, 37, 0.65); }
+}
 
 .credentials-block {
   margin-top: 72px;
@@ -2216,7 +2433,15 @@ img { max-width: 100%; }
   .modal-aside { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .orbit-tile { width: 84px; height: 58px; margin: -29px 0 0 -42px; transform: rotate(var(--deg)) translate(132px) rotate(var(--counter)); }
   .matrix-stack-row { grid-template-columns: 1fr; gap: 4px; }
-  .leadership-grid { grid-template-columns: 1fr; }
+  .orbital-spine-svg { left: 18px; width: 24px; transform: none; }
+  .orbital-row { grid-template-columns: 44px 1fr; gap: 10px; }
+  .orbital-left .orbital-connector,
+  .orbital-right .orbital-connector { grid-column: 1; grid-row: 1; }
+  .orbital-left .orbital-card,
+  .orbital-right .orbital-card { grid-column: 2; grid-row: 1; justify-self: stretch; width: 100%; }
+  .orbital-left .orbital-arm,
+  .orbital-right .orbital-arm { left: 50%; right: auto; width: 50%; }
+  .orbital-node { left: 30px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

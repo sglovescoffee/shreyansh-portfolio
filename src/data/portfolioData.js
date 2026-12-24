@@ -178,18 +178,106 @@ export const capabilities = [
 ];
 
 export const skillGroups = [
-  { title: 'PROGRAMMING', items: ['Python', 'SQL', 'JavaScript'] },
-  { title: 'BACKEND & APIS', items: ['FastAPI', 'Node.js', 'Express.js', 'Flask', 'REST APIs'] },
-  { title: 'DATA & APPS', items: ['PostgreSQL', 'SQLite', 'Streamlit', 'scikit-learn', 'React'] },
-  { title: 'CYBERSECURITY', items: ['Static malware analysis', 'SHA-256 hashing', 'IOC extraction', 'Entropy analysis', 'YARA', 'RBAC', 'JWT'] },
-  { title: 'TOOLS', items: ['Git', 'GitHub', 'VS Code', 'Postman', 'Render', 'Hostinger'] },
+  {
+    title: 'PROGRAMMING LANGUAGES',
+    items: ['Python', 'C', 'C++', 'JavaScript', 'SQL'],
+  },
+  {
+    title: 'FRONTEND DEVELOPMENT',
+    items: [
+      'HTML5', 'CSS3', 'JavaScript', 'React.js', 'Next.js', 'JSX', 'TSX',
+      'Responsive Web Design', 'UI/UX Design', 'CSS Animations',
+      'Interactive Interfaces', 'Component-Based Architecture',
+    ],
+  },
+  {
+    title: 'BACKEND DEVELOPMENT',
+    items: [
+      'Node.js', 'Express.js', 'Python Flask', 'REST API Development',
+      'API Integration', 'Server-Side Development', 'Authentication', 'JWT',
+      'Cookie-Based Authentication', 'Role-Based Access Control (RBAC)',
+      'Middleware Development',
+    ],
+  },
+  {
+    title: 'CYBERSECURITY & CRYPTOGRAPHY',
+    items: [
+      'AES-256-GCM', 'RSA-3072', 'RSA-OAEP', 'SHA-256',
+      'Cryptographic Encoding', 'Secure Authentication', 'Audit Logging',
+      'Malware Analysis', 'IOC Extraction', 'File Entropy Analysis',
+      'Threat Analysis', 'Risk Assessment',
+    ],
+  },
+  {
+    title: 'DATABASE MANAGEMENT',
+    items: [
+      'PostgreSQL', 'SQLite', 'MySQL', 'Neon PostgreSQL', 'SQL Queries',
+      'Database Design', 'CRUD Operations', 'Relational Database Management',
+    ],
+  },
+  {
+    title: 'PYTHON DEVELOPMENT',
+    items: [
+      'Python Scripting', 'Streamlit', 'Flask', 'Automation',
+      'Data Processing', 'Application Development', 'Rule-Based Systems',
+      'Risk Scoring',
+    ],
+  },
+  {
+    title: 'AI & AUTOMATION',
+    items: [
+      'AI-Based Application Development', 'Workflow Automation',
+      'Rule-Based Decision Systems', 'AI Integration',
+      'Data Analysis', 'Automated Reporting',
+    ],
+  },
+  {
+    title: 'DEVELOPMENT TOOLS',
+    items: [
+      'Git', 'GitHub', 'VS Code', 'npm', 'Node Package Manager',
+      'Postman', 'GCC', 'Command Line', 'Windows Terminal',
+    ],
+  },
+  {
+    title: 'DEPLOYMENT & HOSTING',
+    items: [
+      'Hostinger', 'Render', 'Neon Database', 'Domain Configuration',
+      'DNS Management', 'Environment Variables', 'Production Builds',
+      'Website Deployment', 'Backend Deployment',
+    ],
+  },
+  {
+    title: 'SOFTWARE ENGINEERING',
+    items: [
+      'Object-Oriented Programming', 'Data Structures and Algorithms',
+      'Debugging', 'Error Handling', 'Software Architecture',
+      'Full-Stack Integration', 'Version Control',
+      'Technical Documentation', 'Project Development',
+    ],
+  },
+  {
+    title: 'DESIGN & CREATIVE TECHNOLOGIES',
+    items: [
+      'UI/UX Design', 'Web Animation', 'Motion Design',
+      'Interactive Web Experiences', 'Visual Design', 'Responsive Layouts',
+    ],
+  },
+  {
+    title: 'PROFESSIONAL SKILLS',
+    items: [
+      'Technical Leadership', 'Team Management', 'Problem Solving',
+      'Analytical Thinking', 'Project Management', 'Public Speaking',
+      'Communication', 'Event Management', 'Team Collaboration',
+    ],
+  },
 ];
 
 export const flatTechStack = [
-  'Python', 'SQL', 'JavaScript', 'React', 'FastAPI', 'Node.js',
-  'Express.js', 'Flask', 'REST APIs', 'PostgreSQL', 'SQLite',
-  'Streamlit', 'scikit-learn', 'YARA', 'MITRE ATT&CK',
-  'AES-256-GCM', 'RSA-3072/OAEP', 'SHA-256', 'RBAC', 'JWT', 'Git', 'GitHub',
+  'Python', 'C', 'C++', 'JavaScript', 'SQL', 'React.js', 'Next.js',
+  'Node.js', 'Express.js', 'Flask', 'FastAPI', 'PostgreSQL', 'SQLite',
+  'MySQL', 'Neon', 'Streamlit', 'AES-256-GCM', 'RSA-3072', 'RSA-OAEP',
+  'SHA-256', 'Malware Analysis', 'IOC Extraction', 'RBAC', 'JWT',
+  'Git', 'GitHub', 'Render', 'Hostinger',
 ];
 
 export const timeline = [
@@ -231,14 +319,70 @@ export const timeline = [
 ];
 
 export const leadership = [
-  ['HEAD BOY', 'Army Public School, Delhi Cantt · 2,500+ students', 'APR 2024–JAN 2025'],
-  ['EXECUTIVE HEAD', 'Army Public School, Delhi Cantt', 'MAY 2023–MAR 2024'],
-  ['FOUNDING MEMBER', 'APS DC MUN Club', 'JUL 2023–DEC 2024'],
-  ['HEAD, ORATORY CLUB', 'APS DC · Mentored 500+ students', 'SEP 2023–DEC 2024'],
-  ['CORE MEMBER, TECH CLUB', 'APS DC · Python/SQL & Web dev', 'JUN 2021–DEC 2024'],
-  ['HEAD ORGANISER & ANCHOR', 'Freshers 2K26 · 80–100 volunteers, 2,000+ attendees', 'GNIOT'],
-  ['EVENT COORDINATOR & ANCHOR', 'Shubharambh 2K26 · 50–70 volunteers, 1,500+ attendees', 'GNIOT'],
-  ['HOST', 'Nityanjali 2K25 · 25th Founders\' Day, 5,000+ attendees', 'GNIOT'],
+  {
+    id: '01',
+    role: 'HEAD ORGANISER & ANCHOR',
+    place: 'Freshers 2K26 · 80–100 volunteers, 2,000+ attendees',
+    date: 'GNIOT · 2026',
+    era: 'LATEST',
+    active: true,
+  },
+  {
+    id: '02',
+    role: 'EVENT COORDINATOR & ANCHOR',
+    place: 'Shubharambh 2K26 · 50–70 volunteers, 1,500+ attendees',
+    date: 'GNIOT · 2026',
+    era: 'COLLEGE',
+    active: true,
+  },
+  {
+    id: '03',
+    role: 'HOST',
+    place: 'Nityanjali 2K25 · 25th Founders\' Day, 5,000+ attendees',
+    date: 'GNIOT · 2025',
+    era: 'COLLEGE',
+    active: false,
+  },
+  {
+    id: '04',
+    role: 'HEAD BOY',
+    place: 'Army Public School, Delhi Cantt · 2,500+ students',
+    date: 'APR 2024 — JAN 2025',
+    era: 'SCHOOL',
+    active: false,
+  },
+  {
+    id: '05',
+    role: 'HEAD, ORATORY CLUB',
+    place: 'APS DC · Mentored 500+ students',
+    date: 'SEP 2023 — DEC 2024',
+    era: 'SCHOOL',
+    active: false,
+  },
+  {
+    id: '06',
+    role: 'FOUNDING MEMBER',
+    place: 'APS DC MUN Club',
+    date: 'JUL 2023 — DEC 2024',
+    era: 'SCHOOL',
+    active: false,
+  },
+  {
+    id: '07',
+    role: 'CORE MEMBER, TECH CLUB',
+    place: 'APS DC · Python/SQL & Web dev',
+    date: 'JUN 2021 — DEC 2024',
+    era: 'SCHOOL',
+    active: false,
+  },
+  {
+    id: '08',
+    role: 'EXECUTIVE HEAD',
+    place: 'Army Public School, Delhi Cantt',
+    date: 'MAY 2023 — MAR 2024',
+    era: 'SCHOOL',
+    active: false,
+  },
 ];
 
 export const credentials = [
